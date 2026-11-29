@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Limit Login Attempts Reloaded plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Limit Login Attempts Reloaded 3.4.8\n"
+"Project-Id-Version: Limit Login Attempts Reloaded 3.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/limit-login-attempts-reloaded\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T09:59:21+00:00\n"
+"POT-Creation-Date: 2026-11-27T14:47:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: limit-login-attempts-reloaded\n"
@@ -590,6 +590,165 @@ msgid_plural "Please try again in %d minutes."
 msgstr[0] ""
 msgstr[1] ""
 
+#: core/LocalLogsPresenter.php:83
+msgid "Statistics"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:84
+msgid "Total lockouts"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:85
+msgid "Reset Counter"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:87
+#, php-format
+msgid "%d lockout since last reset"
+msgid_plural "%d lockouts since last reset"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/LocalLogsPresenter.php:95
+msgid "No lockouts yet"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:96
+msgid "Active lockouts"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:97
+msgid "Restore Lockouts"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:99
+#, php-format
+msgid "%d IP is currently blocked from trying to log in"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:102
+msgid "Safelist"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:103
+msgid "Denylist"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:104
+msgid "One IP or IP range (1.2.3.4-5.6.7.8) per line"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:105
+msgid "One Username per line"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:107
+msgid "A username in this list does not also cover that account's email. To cover both, add the username and the email on separate lines. Each line is checked on its own, which avoids extra database lookups during attacks, works better with other plugins, and keeps the result predictable."
+msgstr ""
+
+#: core/LocalLogsPresenter.php:112
+#, php-format
+msgid "Automate your denylist with IP intelligence when you <a href=\"%s\" class=\"unlink link__style_unlink\" target=\"_blank\">upgrade to premium</a>."
+msgstr ""
+
+#: core/LocalLogsPresenter.php:115
+#: views/tab-mfa.php:177
+#: views/tab-settings.php:494
+#: views/tab-settings.php:828
+msgid "Save Settings"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:116
+msgid "Upgrade To Premium For Our Login Firewall"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:117
+msgid "Identify & Counter New Threats With IP Intelligence"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:118
+msgid "Access Active Databases Of Malicious IPs To Bolster Defenses"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:119
+msgid "Unblock The Blocked Admin With Ease"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:120
+msgid "Deny IPs By Country"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:121
+msgid "Lockout log"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:122
+msgid "Clear Log"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:124
+#, php-format
+msgid "<a href=\"%s\" class=\"unlink link__style_unlink\" target=\"_blank\">Upgrade today</a> to optimize or unload your DB by moving logs to the cloud."
+msgstr ""
+
+#: core/LocalLogsPresenter.php:127
+msgid "Date"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:128
+msgctxt "Internet address"
+msgid "IP"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:129
+msgid "Tried to log in as"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:130
+#: views/app-widgets/event-log.php:39
+#: views/emails/digest-daily-content.php:33
+#: views/emails/digest-monthly-content.php:33
+#: views/emails/digest-weekly-content.php:33
+msgid "Gateway"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:131
+msgid "F d, Y H:i"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:132
+#: views/tab-settings.php:127
+msgid "lockouts"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:133
+msgid "Unlock"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:134
+msgid "Unlocked"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:135
+msgid "Upgrade Today For Enhanced Logs & IP Intelligence"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:136
+msgid "Enhanced Logs Tell You Exactly Which IPs Are Attempting Logins"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:137
+msgid "Identify & Counter New Threats With Ease"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:138
+msgid "Automatically Add Malicious IPs To Your Deny List"
+msgstr ""
+
+#: core/LocalLogsPresenter.php:139
+msgid "Unblock The Blocked Admins Effortlessly"
+msgstr ""
+
 #: core/LockoutEmailPresenter.php:77
 msgid "Limit Login Attempts Reloaded temporarily blocked this IP after unsuccessful login attempts."
 msgstr ""
@@ -994,12 +1153,12 @@ msgstr ""
 
 #: core/PremiumPlansPresenter.php:30
 #: core/PremiumPlansPresenter.php:41
-msgid "Billed every 3 years"
+msgid "Multi-year billing"
 msgstr ""
 
 #: core/PremiumPlansPresenter.php:31
 #: core/PremiumPlansPresenter.php:42
-msgid "Save 50%"
+msgid "Save 75%"
 msgstr ""
 
 #: core/PremiumPlansPresenter.php:33
@@ -2342,14 +2501,6 @@ msgstr ""
 msgid "All attempts blocked by access rules are hidden by default. You can see the full log at this link."
 msgstr ""
 
-#: views/app-widgets/event-log.php:39
-#: views/emails/digest-daily-content.php:33
-#: views/emails/digest-monthly-content.php:33
-#: views/emails/digest-weekly-content.php:33
-#: views/tab-logs-local.php:220
-msgid "Gateway"
-msgstr ""
-
 #: views/app-widgets/event-log.php:42
 msgid "Reason"
 msgstr ""
@@ -2979,154 +3130,6 @@ msgstr ""
 msgid "Switch to the failover to access IP management tools with the free version."
 msgstr ""
 
-#: views/tab-logs-local.php:33
-msgid "Statistics"
-msgstr ""
-
-#: views/tab-logs-local.php:43
-msgid "Total lockouts"
-msgstr ""
-
-#: views/tab-logs-local.php:48
-msgid "Reset Counter"
-msgstr ""
-
-#: views/tab-logs-local.php:51
-#, php-format
-msgid "%d lockout since last reset"
-msgid_plural "%d lockouts since last reset"
-msgstr[0] ""
-msgstr[1] ""
-
-#: views/tab-logs-local.php:55
-msgid "No lockouts yet"
-msgstr ""
-
-#: views/tab-logs-local.php:62
-msgid "Active lockouts"
-msgstr ""
-
-#: views/tab-logs-local.php:66
-msgid "Restore Lockouts"
-msgstr ""
-
-#: views/tab-logs-local.php:69
-#, php-format
-msgid "%d IP is currently blocked from trying to log in"
-msgstr ""
-
-#: views/tab-logs-local.php:86
-msgid "Safelist"
-msgstr ""
-
-#: views/tab-logs-local.php:91
-#: views/tab-logs-local.php:114
-msgid "One IP or IP range (1.2.3.4-5.6.7.8) per line"
-msgstr ""
-
-#: views/tab-logs-local.php:99
-#: views/tab-logs-local.php:122
-msgid "One Username per line"
-msgstr ""
-
-#: views/tab-logs-local.php:109
-msgid "Denylist"
-msgstr ""
-
-#: views/tab-logs-local.php:130
-#, php-format
-msgid "Automate your denylist with IP intelligence when you <a href=\"%s\" class=\"unlink link__style_unlink\" target=\"_blank\">upgrade to premium</a>."
-msgstr ""
-
-#: views/tab-logs-local.php:140
-#: views/tab-mfa.php:177
-#: views/tab-settings.php:494
-#: views/tab-settings.php:828
-msgid "Save Settings"
-msgstr ""
-
-#: views/tab-logs-local.php:149
-msgid "Upgrade To Premium For Our Login Firewall"
-msgstr ""
-
-#: views/tab-logs-local.php:161
-msgid "Identify & Counter New Threats With IP Intelligence"
-msgstr ""
-
-#: views/tab-logs-local.php:167
-msgid "Access Active Databases Of Malicious IPs To Bolster Defenses"
-msgstr ""
-
-#: views/tab-logs-local.php:173
-msgid "Unblock The Blocked Admin With Ease"
-msgstr ""
-
-#: views/tab-logs-local.php:179
-msgid "Deny IPs By Country"
-msgstr ""
-
-#: views/tab-logs-local.php:194
-msgid "Lockout log"
-msgstr ""
-
-#: views/tab-logs-local.php:202
-msgid "Clear Log"
-msgstr ""
-
-#: views/tab-logs-local.php:206
-#, php-format
-msgid "<a href=\"%s\" class=\"unlink link__style_unlink\" target=\"_blank\">Upgrade today</a> to optimize or unload your DB by moving logs to the cloud."
-msgstr ""
-
-#: views/tab-logs-local.php:217
-msgid "Date"
-msgstr ""
-
-#: views/tab-logs-local.php:218
-msgctxt "Internet address"
-msgid "IP"
-msgstr ""
-
-#: views/tab-logs-local.php:219
-msgid "Tried to log in as"
-msgstr ""
-
-#: views/tab-logs-local.php:226
-msgid "F d, Y H:i"
-msgstr ""
-
-#: views/tab-logs-local.php:233
-msgid " lockouts"
-msgstr ""
-
-#: views/tab-logs-local.php:246
-msgid "Unlock"
-msgstr ""
-
-#: views/tab-logs-local.php:249
-msgid "Unlocked"
-msgstr ""
-
-#: views/tab-logs-local.php:263
-msgid "Upgrade Today For Enhanced Logs & IP Intelligence"
-msgstr ""
-
-#: views/tab-logs-local.php:275
-msgid "Enhanced Logs Tell You Exactly Which IPs Are Attempting Logins"
-msgstr ""
-
-#: views/tab-logs-local.php:281
-msgid "Identify & Counter New Threats With Ease"
-msgstr ""
-
-#: views/tab-logs-local.php:287
-msgid "Automatically Add Malicious IPs To Your Deny List"
-msgstr ""
-
-#: views/tab-logs-local.php:293
-msgid "Unblock The Blocked Admins Effortlessly"
-msgstr ""
-
 #: views/tab-mfa.php:59
 msgid "2FA Settings"
 msgstr ""
@@ -3344,10 +3347,6 @@ msgstr ""
 
 #: views/tab-settings.php:124
 msgid "after"
-msgstr ""
-
-#: views/tab-settings.php:127
-msgid "lockouts"
 msgstr ""
 
 #: views/tab-settings.php:129
