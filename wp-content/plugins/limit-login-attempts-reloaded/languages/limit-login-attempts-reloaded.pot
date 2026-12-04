@@ -2,41 +2,85 @@
 # This file is distributed under the same license as the Limit Login Attempts Reloaded plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Limit Login Attempts Reloaded 3.4.10\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/limit-login-attempts-reloaded\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T13:45:27+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-02T09:48:12+00:00\n"
+"Project-Id-Version: Limit Login Attempts Reloaded 3.4.11\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/limit-login-attempts-reloaded\n"
 "X-Domain: limit-login-attempts-reloaded\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: limit-login-attempts-reloaded.php
-#: core/LimitLoginAttempts.php:517
+#: limit-login-attempts-reloaded.php:3
+#: limit-login-attempts-reloaded.php:5
+#: core/LimitLoginAttempts.php:519
 #: views/emails/footer.php:9
 #: views/emails/header.php:37
 msgid "Limit Login Attempts Reloaded"
 msgstr ""
 
 #. Description of the plugin
-#: limit-login-attempts-reloaded.php
+#: limit-login-attempts-reloaded.php:4
 msgid "Block excessive login attempts and protect your site against brute force attacks. Simple, yet powerful tools to improve site performance."
 msgstr ""
 
 #. Author URI of the plugin
-#: limit-login-attempts-reloaded.php
+#: limit-login-attempts-reloaded.php:6
 msgid "https://www.limitloginattempts.com/"
 msgstr ""
 
+#: core/AdminNoticesController.php:32
+msgid "Do you want Limit Login Attempts Reloaded to provide the latest version automatically?"
+msgstr ""
+
+#: core/AdminNoticesController.php:34
+msgid "Yes, enable auto-update"
+msgstr ""
+
+#: core/AdminNoticesController.php:36
+msgid "No thanks"
+msgstr ""
+
+#: core/AdminNoticesController.php:46
+msgid "Your site is not using HTTPS. Enabling HTTPS is recommended for better security."
+msgstr ""
+
+#: core/AdminNoticesController.php:52
+msgid "Before enabling 2FA/MFA, we strongly recommend ensuring your website is accessible only via HTTPS."
+msgstr ""
+
+#: core/AdminNoticesController.php:58
+msgid "Two-factor authentication is enabled, but the MFA API endpoint (LLA_MFA_API_BASE_URL) is missing or not an absolute http(s) URL. Logins for 2FA-protected accounts will be refused until this is fixed."
+msgstr ""
+
+#: core/AdminNoticesController.php:66
+msgid "These plugins register additional callbacks on the authenticate filter and may affect LLAR login protection."
+msgstr ""
+
+#: core/AdminNoticesController.php:108
+msgid "View details"
+msgstr ""
+
+#. translators: %s: URL of the 2FA settings page.
 #: core/AdminNoticesController.php:168
 #: views/admin-dashboard-widgets.php:43
 #, php-format
 msgid "⚠️ Action required: Your existing 2FA recovery links are no longer valid. On the <a href=\"%s\">2FA settings page</a>, turn 2FA off and then back on, then follow the prompts to download the new recovery links."
+msgstr ""
+
+#. translators: %s: current PHP version, e.g. 8.2.29
+#: core/AdminNoticesController.php:176
+#, php-format
+msgid "Warning! Your server reports PHP %s, which is below the upstream release that fixes critical PHP vulnerabilities (remote code execution). This is a server-level PHP issue, not a WordPress or plugin vulnerability. The check only sees the version number PHP reports. Hosting providers and Linux distributions often install that fix without changing the number, so this notice can appear on an already patched server. If your host has been applying PHP security updates, dismiss this notice. Do not open a support ticket because of the version number alone. Contact your host only if you know PHP security updates are not installed."
+msgstr ""
+
+#: core/AdminNoticesController.php:183
+msgid "Learn more"
 msgstr ""
 
 #: core/AdminUiController.php:60
@@ -54,13 +98,13 @@ msgid "Network error"
 msgstr ""
 
 #: core/AdminUiController.php:129
-#: core/LimitLoginAttempts.php:899
+#: core/LimitLoginAttempts.php:903
 #: views/options-page.php:288
 msgid "Dashboard"
 msgstr ""
 
 #: core/AdminUiController.php:134
-#: core/LimitLoginAttempts.php:900
+#: core/LimitLoginAttempts.php:904
 #: views/options-page.php:292
 msgid "Settings"
 msgstr ""
@@ -315,7 +359,7 @@ msgid "An IP that has made an unsuccessful login attempt on your website."
 msgstr ""
 
 #: core/dashboard/DashboardRiskRenderer.php:134
-#: core/LimitLoginAttempts.php:1556
+#: core/LimitLoginAttempts.php:1564
 msgid "Free Trial"
 msgstr ""
 
@@ -428,7 +472,7 @@ msgstr ""
 
 #: core/dashboard/DashboardRiskRenderer.php:422
 #: core/dashboard/DashboardRiskRenderer.php:463
-#: core/LimitLoginAttempts.php:925
+#: core/LimitLoginAttempts.php:929
 msgid "Upgrade to Premium"
 msgstr ""
 
@@ -554,11 +598,11 @@ msgstr ""
 msgid "Registration is currently disabled."
 msgstr ""
 
-#: core/LimitLoginAttempts.php:915
+#: core/LimitLoginAttempts.php:919
 msgid "Free Upgrade"
 msgstr ""
 
-#: core/LimitLoginAttempts.php:1547
+#: core/LimitLoginAttempts.php:1555
 msgid "Try Premium Free"
 msgstr ""
 
@@ -931,6 +975,10 @@ msgstr ""
 msgid "<strong>ERROR</strong>: Two-factor verification is required for this account and cannot be completed over XML-RPC."
 msgstr ""
 
+#: core/mfa-flow/MfaFlowSendCode.php:83
+msgid "[TEST] Verify your login"
+msgstr ""
+
 #: core/mfa-flow/Providers/Email/LlarMfaProvider.php:49
 msgid "External app (LLAR MFA API)"
 msgstr ""
@@ -942,7 +990,7 @@ msgid "Verify your login"
 msgstr ""
 
 #: core/mfa/MfaBackupCodes.php:249
-#: core/mfa/MfaManager.php:442
+#: core/mfa/MfaManager.php:426
 msgid "Encryption unavailable. OpenSSL is required for rescue links."
 msgstr ""
 
@@ -958,44 +1006,57 @@ msgstr ""
 msgid "Click to continue"
 msgstr ""
 
-#: core/mfa/MfaManager.php:305
+#: core/mfa/MfaManager.php:309
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: core/mfa/MfaManager.php:311
+#: core/mfa/MfaManager.php:315
 msgid "2FA Unavailable"
 msgstr ""
 
-#: core/mfa/MfaManager.php:385
-msgid "Insufficient permissions"
-msgstr ""
-
-#: core/mfa/MfaManager.php:388
-msgid "Security check failed. Please refresh the page and try again."
-msgstr ""
-
-#: core/mfa/MfaManager.php:397
+#: core/mfa/MfaManager.php:395
 msgid "Too many generations. Please try again in a minute."
 msgstr ""
 
-#: core/mfa/MfaManager.php:417
+#: core/mfa/MfaManager.php:401
 msgid "Failed to generate codes: "
 msgstr ""
 
-#: core/mfa/MfaManager.php:421
-#: views/tab-mfa.php:341
+#: core/mfa/MfaManager.php:405
+#: views/tab-mfa.php:343
 msgid "Failed to generate rescue codes. Please try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:428
+#: core/mfa/MfaManager.php:412
 msgid "Failed to hash rescue codes. Please try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:470
+#: core/mfa/MfaManager.php:454
 msgid "Failed to generate PDF content: "
 msgstr ""
 
-#: core/mfa/MfaManager.php:506
+#: core/mfa/MfaManager.php:480
+#: views/mfa-rescue-popup.php:85
+msgid "Your account has no email address. Please set an email in your profile; 2FA requires it to send codes."
+msgstr ""
+
+#: core/mfa/MfaManager.php:488
+msgid "Too many attempts. Please try again in a minute."
+msgstr ""
+
+#: core/mfa/MfaManager.php:520
+msgid "Failed to prepare test email session. Please try again."
+msgstr ""
+
+#: core/mfa/MfaManager.php:579
+msgid "Insufficient permissions"
+msgstr ""
+
+#: core/mfa/MfaManager.php:582
+msgid "Security check failed. Please refresh the page and try again."
+msgstr ""
+
+#: core/mfa/MfaManager.php:641
 msgid "Multi-factor authentication has been temporarily disabled."
 msgstr ""
 
@@ -1036,7 +1097,8 @@ msgid "How To Activate Your Free Trial"
 msgstr ""
 
 #: core/MicroCloudModalPresenter.php:74
-msgid "Activating your free trial…"
+#: core/OnboardingPopupPresenter.php:88
+msgid "Activating"
 msgstr ""
 
 #: core/MicroCloudModalPresenter.php:75
@@ -1128,28 +1190,36 @@ msgstr ""
 msgid "Get Free Premium Protection"
 msgstr ""
 
+#: core/OnboardingPopupPresenter.php:86
+msgid "Awaiting your confirmation..."
+msgstr ""
+
+#: core/OnboardingPopupPresenter.php:87
+msgid "I've completed the activation"
+msgstr ""
+
 #. translators: %d: trial length in days.
-#: core/OnboardingPopupPresenter.php:88
+#: core/OnboardingPopupPresenter.php:91
 #: core/TrialStartPopup.php:108
 #, php-format
 msgid "After %d days, your site continues with free protection unless you choose to upgrade."
 msgstr ""
 
-#: core/OnboardingPopupPresenter.php:91
+#: core/OnboardingPopupPresenter.php:94
 msgid "Continue with Basic Protection"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag
-#: core/OnboardingPopupPresenter.php:94
+#: core/OnboardingPopupPresenter.php:97
 #, php-format
 msgid "We'll send you instructions via email to complete setup. You may opt-out of this program at any time. You accept our %1$s terms of service %2$s by participating in this program."
 msgstr ""
 
-#: core/OnboardingPopupPresenter.php:100
+#: core/OnboardingPopupPresenter.php:103
 msgid "Could not finish onboarding. Please try again."
 msgstr ""
 
-#: core/OnboardingPopupPresenter.php:101
+#: core/OnboardingPopupPresenter.php:104
 msgid "Could not save notification settings. Please try again."
 msgstr ""
 
@@ -2360,20 +2430,21 @@ msgstr ""
 msgid "Hey Limit Login Attempts Reloaded user!"
 msgstr ""
 
-#: views/admin-notice-leave-review.php:15
+#. translators: %s: URL of the plugin review form on wordpress.org.
+#: views/admin-notice-leave-review.php:17
 #, php-format
 msgid "We would really like to hear your feedback about the plugin! Please take a couple minutes to write a few words <a href=\"%s\" target=\"_blank\">here</a>. Thank you!"
 msgstr ""
 
-#: views/admin-notice-leave-review.php:21
+#: views/admin-notice-leave-review.php:24
 msgid "Don't show again"
 msgstr ""
 
-#: views/admin-notice-leave-review.php:22
+#: views/admin-notice-leave-review.php:25
 msgid "Maybe later"
 msgstr ""
 
-#: views/admin-notice-leave-review.php:23
+#: views/admin-notice-leave-review.php:26
 msgid "Leave a review"
 msgstr ""
 
@@ -2743,77 +2814,74 @@ msgid "If this email is going to spam, please add this address to your safelist.
 msgstr ""
 
 #: views/mfa-rescue-pdf.php:16
-#: views/tab-mfa.php:490
+#: views/tab-mfa.php:632
 msgid "LLAR 2FA Rescue Links for"
 msgstr ""
 
 #: views/mfa-rescue-popup.php:24
-msgid "Important: Download Your Rescue Links"
+msgid "Download Your Rescue Links"
 msgstr ""
 
 #: views/mfa-rescue-popup.php:28
 msgid "Before enabling 2FA, you must download your rescue links. These links allow you to regain access to your site if you lose access to your 2FA device or encounter another technical issue (e.g., email is not working)."
 msgstr ""
 
-#: views/mfa-rescue-popup.php:31
-msgid "Each rescue link can only be used once."
-msgstr ""
-
-#: views/mfa-rescue-popup.php:34
+#: views/mfa-rescue-popup.php:29
 msgid "By clicking a rescue link, 2FA will be fully disabled on"
 msgstr ""
 
-#: views/mfa-rescue-popup.php:36
+#: views/mfa-rescue-popup.php:31
 msgid "for 1 hour."
 msgstr ""
 
-#: views/mfa-rescue-popup.php:41
-msgid "Your email for 2FA"
-msgstr ""
-
-#. translators: 1: opening link tag to user profile, 2: closing link tag.
-#: views/mfa-rescue-popup.php:51
-#, php-format
-msgid "One-time 2FA codes will be sent to this address. Please confirm it is correct before activating. You can %1$schange your email in your user profile%2$s."
-msgstr ""
-
-#: views/mfa-rescue-popup.php:67
-msgid "I confirm this email address is correct and I will receive 2FA codes here."
-msgstr ""
-
-#: views/mfa-rescue-popup.php:71
-msgid "Your account has no email address. Please set an email in your profile; 2FA requires it to send codes."
-msgstr ""
-
-#: views/mfa-rescue-popup.php:78
-msgid "Your Rescue Links"
-msgstr ""
-
-#: views/mfa-rescue-popup.php:82
-msgid "Save these links in a secure location. Each link can only be used once."
-msgstr ""
-
-#: views/mfa-rescue-popup.php:87
+#: views/mfa-rescue-popup.php:39
 msgid "Copy to clipboard"
 msgstr ""
 
-#: views/mfa-rescue-popup.php:88
+#: views/mfa-rescue-popup.php:40
 msgid "Print"
 msgstr ""
 
-#: views/mfa-rescue-popup.php:89
+#: views/mfa-rescue-popup.php:41
 msgid "Download as PDF"
 msgstr ""
 
-#: views/mfa-rescue-popup.php:96
-msgid "I have saved my rescue links in a secure location. I am ready to activate 2FA."
+#: views/mfa-rescue-popup.php:46
+msgid "Save these links in a secure location. Each link can only be used once."
 msgstr ""
 
-#: views/mfa-rescue-popup.php:99
+#: views/mfa-rescue-popup.php:52
+msgid "Check email delivery"
+msgstr ""
+
+#: views/mfa-rescue-popup.php:55
+msgid "2FA emails are sent differently. Test delivery before enabling 2FA, even if regular site emails work."
+msgstr ""
+
+#. translators: 1: email address, 2: opening link tag to user profile, 3: closing link tag.
+#: views/mfa-rescue-popup.php:67
+#, php-format
+msgid "Send a test email to %1$s. You can %2$schange this address in your profile%3$s."
+msgstr ""
+
+#: views/mfa-rescue-popup.php:89
+#: views/tab-mfa.php:459
+msgid "Send"
+msgstr ""
+
+#: views/mfa-rescue-popup.php:95
+msgid "I received the test email with the code \"T E S T O K\"."
+msgstr ""
+
+#: views/mfa-rescue-popup.php:101
+msgid "I have saved the rescue links in a secure location. I have tested email delivery. I am ready to activate 2FA."
+msgstr ""
+
+#: views/mfa-rescue-popup.php:104
 msgid "Activate 2FA and Save Settings"
 msgstr ""
 
-#: views/mfa-rescue-popup.php:110
+#: views/mfa-rescue-popup.php:115
 msgid "Generating Rescue Links"
 msgstr ""
 
@@ -3196,49 +3264,70 @@ msgstr ""
 msgid "You can also create custom user groups using a plugin that adds user grouping functionality to WordPress, to better control which users are required to use 2FA."
 msgstr ""
 
-#: views/tab-mfa.php:285
-#: views/tab-mfa.php:484
-#: views/tab-mfa.php:538
+#: views/tab-mfa.php:287
+#: views/tab-mfa.php:626
+#: views/tab-mfa.php:680
 msgid "Error"
 msgstr ""
 
-#: views/tab-mfa.php:286
+#: views/tab-mfa.php:288
 msgid "No content available for download. Please generate links first."
 msgstr ""
 
-#: views/tab-mfa.php:323
+#: views/tab-mfa.php:325
+#: views/tab-mfa.php:521
 msgid "Security token is missing. Please refresh the page and try again."
 msgstr ""
 
-#: views/tab-mfa.php:336
+#: views/tab-mfa.php:338
 msgid "Failed to generate rescue codes."
 msgstr ""
 
-#: views/tab-mfa.php:376
+#: views/tab-mfa.php:378
 msgid "Retry"
 msgstr ""
 
-#: views/tab-mfa.php:400
+#: views/tab-mfa.php:402
 msgid "Copied to clipboard."
 msgstr ""
 
-#: views/tab-mfa.php:410
+#: views/tab-mfa.php:412
 msgid "Rescue Links"
 msgstr ""
 
-#: views/tab-mfa.php:485
+#: views/tab-mfa.php:460
+msgid "Sending…"
+msgstr ""
+
+#: views/tab-mfa.php:535
+#: views/tab-mfa.php:597
+msgid "Failed to prepare test email."
+msgstr ""
+
+#: views/tab-mfa.php:561
+#, php-format
+msgid "Test email sent to %s. Check your inbox or spam folder if needed."
+msgstr ""
+
+#: views/tab-mfa.php:583
+#: views/tab-mfa.php:588
+#, php-format
+msgid "Request failed (%d)."
+msgstr ""
+
+#: views/tab-mfa.php:627
 msgid "PDF library not loaded. Please refresh the page and try again."
 msgstr ""
 
-#: views/tab-mfa.php:491
+#: views/tab-mfa.php:633
 msgid "Important: By clicking a link above, 2FA will be fully disabled on"
 msgstr ""
 
-#: views/tab-mfa.php:492
+#: views/tab-mfa.php:634
 msgid "for 1 hour. Each link can only be used once."
 msgstr ""
 
-#: views/tab-mfa.php:539
+#: views/tab-mfa.php:681
 msgid "Failed to generate PDF. Please check browser console (F12) for details."
 msgstr ""
 
