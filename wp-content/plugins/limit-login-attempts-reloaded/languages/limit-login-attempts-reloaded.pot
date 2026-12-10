@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T09:48:12+00:00\n"
-"Project-Id-Version: Limit Login Attempts Reloaded 3.4.11\n"
+"POT-Creation-Date: 2026-12-07T13:49:21+00:00\n"
+"Project-Id-Version: Limit Login Attempts Reloaded 3.4.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/limit-login-attempts-reloaded\n"
 "X-Domain: limit-login-attempts-reloaded\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,7 +18,7 @@ msgstr ""
 #. Author of the plugin
 #: limit-login-attempts-reloaded.php:3
 #: limit-login-attempts-reloaded.php:5
-#: core/LimitLoginAttempts.php:519
+#: core/LimitLoginAttempts.php:520
 #: views/emails/footer.php:9
 #: views/emails/header.php:37
 msgid "Limit Login Attempts Reloaded"
@@ -98,13 +98,13 @@ msgid "Network error"
 msgstr ""
 
 #: core/AdminUiController.php:129
-#: core/LimitLoginAttempts.php:903
+#: core/LimitLoginAttempts.php:905
 #: views/options-page.php:288
 msgid "Dashboard"
 msgstr ""
 
 #: core/AdminUiController.php:134
-#: core/LimitLoginAttempts.php:904
+#: core/LimitLoginAttempts.php:906
 #: views/options-page.php:292
 msgid "Settings"
 msgstr ""
@@ -359,7 +359,7 @@ msgid "An IP that has made an unsuccessful login attempt on your website."
 msgstr ""
 
 #: core/dashboard/DashboardRiskRenderer.php:134
-#: core/LimitLoginAttempts.php:1564
+#: core/LimitLoginAttempts.php:1566
 msgid "Free Trial"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 
 #: core/dashboard/DashboardRiskRenderer.php:422
 #: core/dashboard/DashboardRiskRenderer.php:463
-#: core/LimitLoginAttempts.php:929
+#: core/LimitLoginAttempts.php:931
 msgid "Upgrade to Premium"
 msgstr ""
 
@@ -598,23 +598,23 @@ msgstr ""
 msgid "Registration is currently disabled."
 msgstr ""
 
-#: core/LimitLoginAttempts.php:919
+#: core/LimitLoginAttempts.php:921
 msgid "Free Upgrade"
 msgstr ""
 
-#: core/LimitLoginAttempts.php:1555
+#: core/LimitLoginAttempts.php:1557
 msgid "Try Premium Free"
 msgstr ""
 
-#: core/LocalLockoutManager.php:368
-#: core/LoginAuthenticationHandler.php:298
+#: core/LocalLockoutManager.php:382
+#: core/LoginAuthenticationHandler.php:338
 #: core/LoginErrorPresenter.php:32
 #: core/LoginErrorPresenter.php:100
 msgid "<strong>ERROR</strong>: Too many failed login attempts."
 msgstr ""
 
 #. translators: %d: hours until lockout ends
-#: core/LocalLockoutManager.php:374
+#: core/LocalLockoutManager.php:388
 #: core/LoginErrorPresenter.php:37
 #: core/LoginErrorPresenter.php:117
 #, php-format
@@ -624,7 +624,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: minutes until lockout ends
-#: core/LocalLockoutManager.php:376
+#: core/LocalLockoutManager.php:390
 #: core/LoginErrorPresenter.php:39
 #: core/LoginErrorPresenter.php:121
 #, php-format
@@ -971,7 +971,7 @@ msgstr ""
 msgid "<strong>ERROR</strong>: Two-factor verification is required for this account and could not be completed. Please try again."
 msgstr ""
 
-#: core/mfa-flow/MfaFlowLoginHandler.php:182
+#: core/mfa-flow/MfaFlowLoginHandler.php:221
 msgid "<strong>ERROR</strong>: Two-factor verification is required for this account and cannot be completed over XML-RPC."
 msgstr ""
 
