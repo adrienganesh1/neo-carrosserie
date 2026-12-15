@@ -1,0 +1,9 @@
+# Cockpit Neo : seuls index.php, la feuille de style et le logo sont servis.
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<FilesMatch "^(?!(index\.php|cockpit\.css|logo-neo\.svg|cockpit)$).+$">
+  Require all denied
+</FilesMatch>
