@@ -1,14 +1,14 @@
 <?php
 /*
  * Cockpit Neo Carrosserie — https://www.neo-carrosserie.ch/cockpit/
- * Indépendant de WordPress. Connexion par mot de passe (hash stocké hors du dossier public).
- * Les données du tableau de bord sont lues hors du dossier public : elles ne sont jamais
- * accessibles sans connexion.
+ * Indépendant de WordPress. Comptes individuels par groupe (admin, carrossier, mécanicien) :
+ * voir inc_auth.php. Toutes les données sont hors du dossier public et jamais accessibles sans connexion.
  */
 declare(strict_types=1);
 date_default_timezone_set('Europe/Zurich');
+define('NEO_COCKPIT', true);
 
-const DATA_DIR    = '/var/www/vhosts/neo-carrosserie.ch/cockpit-data';
+if (!defined('DATA_DIR')) { define('DATA_DIR', '/var/www/vhosts/neo-carrosserie.ch/cockpit-data'); }   // modifiable pour les tests
 const MAX_FAILS   = 5;        // tentatives ratées avant blocage
 const LOCK_SECS   = 900;      // durée du blocage (15 min)
 const IDLE_SECS   = 28800;    // déconnexion après 8 h d'inactivité
@@ -52,8 +52,11 @@ function with_attempts(callable $fn) {
 }
 
 $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|neo-cockpit');
-$hashFile = DATA_DIR . '/password.hash';
-$hash = is_readable($hashFile) ? trim((string) file_get_contents($hashFile)) : '';
+
+require __DIR__ . '/inc_auth.php';
+require __DIR__ . '/inc_agenda.php';
+require __DIR__ . '/inc_users.php';
+users_migrate();
 
 // Déconnexion
 if (isset($_GET['logout'])) {
@@ -64,11 +67,10 @@ if (isset($_GET['logout'])) {
 }
 
 // Expiration après inactivité
-if (!empty($_SESSION['ok']) && (time() - (int) ($_SESSION['t'] ?? 0)) > IDLE_SECS) {
+if (!empty($_SESSION['user']) && (time() - (int) ($_SESSION['t'] ?? 0)) > IDLE_SECS) {
     $_SESSION = [];
     session_regenerate_id(true);
 }
-
 if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
 
 /* ---------- Page « Réseaux sociaux » (réservée aux personnes connectées) ---------- */
@@ -129,81 +131,93 @@ function retours_all(): array {
     return is_array($d) ? $d : [];
 }
 
-$isLogged = !empty($_SESSION['ok']) && (time() - (int) ($_SESSION['t'] ?? 0)) <= IDLE_SECS;
+$me = current_user();
+if (!$me && !empty($_SESSION['user'])) { $_SESSION = ['csrf' => bin2hex(random_bytes(16))]; }   // compte désactivé ou supprimé
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$act = (string) ($_POST['action'] ?? '');
 
-if ($isLogged && isset($_GET['media'])) {
+function locked_ip(string $ipKey): bool {
+    return with_attempts(function (array $d) use ($ipKey) { $e = $d[$ipKey] ?? ['n' => 0, 't' => 0]; return [$e['n'] >= MAX_FAILS, $d]; });
+}
+function count_fail(string $ipKey): void {
+    with_attempts(function (array $d) use ($ipKey) { $e = $d[$ipKey] ?? ['n' => 0, 't' => 0]; $d[$ipKey] = ['n' => $e['n'] + 1, 't' => time()]; return [null, $d]; });
+    usleep(800000);
+}
+
+if ($me) {
     $_SESSION['t'] = time();
-    session_write_close();                 // ne bloque pas les autres pages pendant la lecture
-    send_media((string) $_GET['media']);
-}
-
-if ($isLogged && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'retour') {
-    $id    = (string) ($_POST['id'] ?? '');
-    $avis  = (string) ($_POST['avis'] ?? '');
-    $ids   = array_column(social_data()['items'] ?? [], 'id');
-    $okTok = hash_equals((string) $_SESSION['csrf'], (string) ($_POST['csrf'] ?? ''));
-    if ($okTok && in_array($id, $ids, true) && in_array($avis, ['ok', 'corriger', 'commentaire'], true)) {
-        $com = trim(str_replace("\r", '', (string) ($_POST['commentaire'] ?? '')));
-        $com = mb_substr($com, 0, 2000);
-        $entry = [
-            'id'           => $id,
-            'avis'         => $avis,
-            'texte_valide' => !empty($_POST['texte_valide']),
-            'commentaire'  => $com,
-            'date'         => date('c'),
-            'traite'       => false,
-        ];
-        $fp = fopen(RETOURS_FILE, 'c+');
-        if ($fp) {
-            flock($fp, LOCK_EX);
-            $all = json_decode(stream_get_contents($fp) ?: '[]', true) ?: [];
-            $all[] = $entry;
-            ftruncate($fp, 0); rewind($fp);
-            fwrite($fp, json_encode($all, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-            fflush($fp); flock($fp, LOCK_UN); fclose($fp);
-            @chmod(RETOURS_FILE, 0600);
+    if (isset($_GET['media'])) {
+        if (!can_page($me, 'reseaux')) { http_response_code(404); exit; }
+        session_write_close();                 // ne bloque pas les autres pages pendant la lecture
+        send_media((string) $_GET['media']);
+    }
+    if ($method === 'POST' && $act === 'retour') {
+        if (!can_page($me, 'reseaux')) { header('Location: /cockpit/'); exit; }
+        $id    = (string) ($_POST['id'] ?? '');
+        $avis  = (string) ($_POST['avis'] ?? '');
+        $ids   = array_column(social_data()['items'] ?? [], 'id');
+        if (csrf_ok() && in_array($id, $ids, true) && in_array($avis, ['ok', 'corriger', 'commentaire'], true)) {
+            $com = mb_substr(trim(str_replace("\r", '', (string) ($_POST['commentaire'] ?? ''))), 0, 2000);
+            $entry = ['id' => $id, 'avis' => $avis, 'texte_valide' => !empty($_POST['texte_valide']), 'commentaire' => $com,
+                      'date' => date('c'), 'par' => $me['id'], 'traite' => false];
+            $fp = fopen(RETOURS_FILE, 'c+');
+            if ($fp) {
+                flock($fp, LOCK_EX);
+                $all = json_decode(stream_get_contents($fp) ?: '[]', true) ?: [];
+                $all[] = $entry;
+                ftruncate($fp, 0); rewind($fp);
+                fwrite($fp, json_encode($all, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                fflush($fp); flock($fp, LOCK_UN); fclose($fp);
+                @chmod(RETOURS_FILE, 0600);
+            }
+            header('Location: /cockpit/?p=reseaux&merci=' . rawurlencode($id) . '#' . rawurlencode($id));
+            exit;
         }
-        $_SESSION['t'] = time();
-        header('Location: /cockpit/?p=reseaux&merci=' . rawurlencode($id) . '#' . rawurlencode($id));
+        header('Location: /cockpit/?p=reseaux&erreur=1');
         exit;
     }
-    header('Location: /cockpit/?p=reseaux&erreur=1');
-    exit;
+    if ($method === 'POST' && in_array($act, ['ag_save', 'ag_delete'], true)) { header('Location: ' . agenda_post($me)); exit; }
+    if ($method === 'POST' && str_starts_with($act, 'u_')) { header('Location: ' . users_post($me)); exit; }
 }
 
+// Création du mot de passe par lien personnel
 $error = '';
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $locked = with_attempts(function (array $d) use ($ipKey) {
-        $e = $d[$ipKey] ?? ['n' => 0, 't' => 0];
-        return [$e['n'] >= MAX_FAILS, $d];
-    });
-    $tokenOk = hash_equals((string) $_SESSION['csrf'], (string) ($_POST['csrf'] ?? ''));
-
-    if ($hash === '') {
-        $error = "L'accès n'est pas encore configuré.";
-    } elseif ($locked) {
-        $error = 'Trop de tentatives. Réessayez dans 15 minutes.';
-    } elseif ($tokenOk && password_verify((string) ($_POST['password'] ?? ''), $hash)) {
-        with_attempts(function (array $d) use ($ipKey) { unset($d[$ipKey]); return [null, $d]; });
-        session_regenerate_id(true);
-        $_SESSION['ok'] = true;
-        $_SESSION['t']  = time();
-        $_SESSION['csrf'] = bin2hex(random_bytes(16));
-        header('Location: /cockpit/');
-        exit;
-    } else {
-        with_attempts(function (array $d) use ($ipKey) {
-            $e = $d[$ipKey] ?? ['n' => 0, 't' => 0];
-            $d[$ipKey] = ['n' => $e['n'] + 1, 't' => time()];
-            return [null, $d];
-        });
-        usleep(800000);
-        $error = 'Mot de passe incorrect.';
+$setupTok = (string) ($_GET['setup'] ?? $_POST['tok'] ?? '');
+if ($method === 'POST' && $act === 'setup') {
+    if (locked_ip($ipKey)) { $error = 'Trop de tentatives. Réessayez dans 15 minutes.'; }
+    else {
+        $error = setup_post();
+        if ($error === '') { $_SESSION = ['csrf' => bin2hex(random_bytes(16))]; session_regenerate_id(true); header('Location: /cockpit/?pret=1'); exit; }
+        if (!setup_find($setupTok)) { count_fail($ipKey); }
     }
 }
 
-$loggedIn = !empty($_SESSION['ok']);
-if ($loggedIn) { $_SESSION['t'] = time(); }
+// Connexion
+if ($method === 'POST' && $act === 'login') {
+    $u = strtolower(trim((string) ($_POST['username'] ?? '')));
+    if (locked_ip($ipKey)) {
+        $error = 'Trop de tentatives. Réessayez dans 15 minutes.';
+    } else {
+        $info = valid_username($u) ? (users_all()[$u] ?? null) : null;
+        $okPw = $info && !empty($info['active']) && !empty($info['hash'])
+              && password_verify((string) ($_POST['password'] ?? ''), (string) $info['hash']);
+        if (csrf_ok() && $okPw) {
+            with_attempts(function (array $d) use ($ipKey) { unset($d[$ipKey]); return [null, $d]; });
+            if (password_needs_rehash((string) $info['hash'], PASSWORD_DEFAULT)) {
+                users_tx(function (array $d) use ($u) { $d['users'][$u]['hash'] = password_hash((string) $_POST['password'], PASSWORD_DEFAULT); return [null, $d]; });
+            }
+            session_regenerate_id(true);
+            $_SESSION['user'] = $u;
+            $_SESSION['t'] = time();
+            $_SESSION['csrf'] = bin2hex(random_bytes(16));
+            header('Location: /cockpit/');
+            exit;
+        }
+        count_fail($ipKey);
+        $error = 'Identifiant ou mot de passe incorrect.';
+    }
+}
+$noUsers = !users_all();
 ?><!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -211,36 +225,46 @@ if ($loggedIn) { $_SESSION['t'] = time(); }
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Cockpit · Neo Carrosserie</title>
-<link rel="stylesheet" href="/cockpit/cockpit.css?v=3">
+<script>(function(){var t;try{t=localStorage.getItem('neo-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);})();
+function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('neo-theme',t);}catch(e){}}</script>
+<link rel="stylesheet" href="/cockpit/cockpit.css?v=5">
 </head>
 <body>
-<?php if (!$loggedIn): ?>
+<?php if (!$me): ?>
 <main class="login">
-  <form class="login-card" method="post" action="/cockpit/" autocomplete="on">
-    <div class="brand"><img class="brand-logo" src="/cockpit/logo-neo.svg?v=1" alt="Neo Carrosserie"><span class="brand-sub">Cockpit</span></div>
-    <p class="login-intro">Tableau de bord privé de Neo Carrosserie.</p>
-    <?php if ($hash === ''): ?>
-      <p class="login-msg warn">L'accès n'est pas encore configuré. Le mot de passe doit d'abord être défini sur le serveur.</p>
-    <?php endif; ?>
-    <?php if ($error !== ''): ?>
-      <p class="login-msg crit" role="alert"><?= h($error) ?></p>
-    <?php endif; ?>
-    <input type="hidden" name="username" value="cockpit" autocomplete="username">
+  <button type="button" class="theme-btn" onclick="neoTheme()" title="Vue claire ou sombre" aria-label="Basculer entre la vue claire et la vue sombre">&#9728;&#xFE0E; / &#9790;&#xFE0E;</button>
+  <form class="login-card" method="post" action="/cockpit/<?= $setupTok !== '' ? '?setup=' . h($setupTok) : '' ?>" autocomplete="on">
+    <div class="brand"><img class="brand-logo logo-dark" src="/cockpit/logo-neo.svg?v=1" alt="Neo Carrosserie"><img class="brand-logo logo-light" src="/cockpit/logo-neo-clair.svg?v=1" alt="Neo Carrosserie"><span class="brand-sub">Cockpit</span></div>
+    <?php if ($setupTok !== ''): setup_page($setupTok, $error); else: ?>
+    <p class="login-intro">Espace privé de Neo Carrosserie.</p>
+    <?php if (isset($_GET['pret'])): ?><p class="login-msg ok">Mot de passe enregistré. Vous pouvez vous connecter.</p><?php endif; ?>
+    <?php if ($noUsers): ?><p class="login-msg warn">L'accès n'est pas encore configuré sur le serveur.</p><?php endif; ?>
+    <?php if ($error !== ''): ?><p class="login-msg crit" role="alert"><?= h($error) ?></p><?php endif; ?>
+    <input type="hidden" name="action" value="login">
+    <label for="un">Identifiant</label>
+    <input id="un" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
     <label for="pw">Mot de passe</label>
-    <input id="pw" name="password" type="password" required autofocus autocomplete="current-password">
-    <input type="hidden" name="csrf" value="<?= h((string) $_SESSION['csrf']) ?>">
+    <input id="pw" name="password" type="password" required autocomplete="current-password">
+    <?= csrf_field() ?>
     <button type="submit">Se connecter</button>
+    <?php endif; ?>
   </form>
 </main>
-<?php else: ?>
-<?php $page = (($_GET['p'] ?? '') === 'reseaux') ? 'reseaux' : 'tableau'; ?>
+<?php else:
+  $pages = ['tableau' => 'Tableau de bord', 'reseaux' => 'Réseaux sociaux', 'agenda' => 'Planning atelier', 'utilisateurs' => 'Utilisateurs'];
+  $page = (string) ($_GET['p'] ?? '');
+  if (!isset($pages[$page]) || !can_page($me, $page)) { $page = can_page($me, 'tableau') ? 'tableau' : 'agenda'; }
+?>
 <header class="topbar">
-  <div class="brand"><img class="brand-logo" src="/cockpit/logo-neo.svg?v=1" alt="Neo Carrosserie"><span class="brand-sub">Cockpit</span></div>
+  <div class="brand"><img class="brand-logo logo-dark" src="/cockpit/logo-neo.svg?v=1" alt="Neo Carrosserie"><img class="brand-logo logo-light" src="/cockpit/logo-neo-clair.svg?v=1" alt="Neo Carrosserie"><span class="brand-sub">Cockpit</span></div>
   <nav class="tabs" aria-label="Pages du cockpit">
-    <a href="/cockpit/"<?= $page === 'tableau' ? ' aria-current="page"' : '' ?>>Tableau de bord</a>
-    <a href="/cockpit/?p=reseaux"<?= $page === 'reseaux' ? ' aria-current="page"' : '' ?>>Réseaux sociaux</a>
+    <?php foreach ($pages as $k => $label): if (!can_page($me, $k)) { continue; } ?>
+    <a href="/cockpit/<?= $k === 'tableau' ? '' : '?p=' . $k ?>"<?= $page === $k ? ' aria-current="page"' : '' ?>><?= h($label) ?></a>
+    <?php endforeach; ?>
   </nav>
-  <a class="logout" href="/cockpit/?logout=1">Se déconnecter</a>
+  <div class="topbar-r"><span class="who"><?= h($me['name']) ?> · <?= h(GROUPS[$me['group']]['label']) ?></span>
+  <button type="button" class="theme-btn" onclick="neoTheme()" title="Vue claire ou sombre" aria-label="Basculer entre la vue claire et la vue sombre">&#9728;&#xFE0E; / &#9790;&#xFE0E;</button>
+  <a class="logout" href="/cockpit/?logout=1">Se déconnecter</a></div>
 </header>
 <main class="board">
 <?php if ($page === 'tableau'): ?>
@@ -249,7 +273,9 @@ if ($loggedIn) { $_SESSION['t'] = time(); }
   if (is_readable($board)) { readfile($board); }
   else { echo '<p class="empty">Aucune donnée pour le moment.</p>'; }
 ?>
-<?php else:
+<?php elseif ($page === 'agenda'): agenda_page($me); ?>
+<?php elseif ($page === 'utilisateurs'): users_page($me); ?>
+<?php elseif ($page === 'reseaux'):
   $sd = social_data();
   $items = $sd['items'] ?? [];
   $last = [];
