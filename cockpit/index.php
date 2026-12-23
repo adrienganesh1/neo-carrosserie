@@ -227,7 +227,7 @@ $noUsers = !users_all();
 <title>Cockpit · Neo Carrosserie</title>
 <script>(function(){var t;try{t=localStorage.getItem('neo-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);})();
 function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('neo-theme',t);}catch(e){}}</script>
-<link rel="stylesheet" href="/cockpit/cockpit.css?v=5">
+<link rel="stylesheet" href="/cockpit/cockpit.css?v=7">
 </head>
 <body>
 <?php if (!$me): ?>
@@ -251,7 +251,7 @@ function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme'
   </form>
 </main>
 <?php else:
-  $pages = ['tableau' => 'Tableau de bord', 'reseaux' => 'Réseaux sociaux', 'agenda' => 'Planning atelier', 'utilisateurs' => 'Utilisateurs'];
+  $pages = ['tableau' => 'Tableau de bord', 'reseaux' => 'Réseaux sociaux', 'seo' => 'SEO', 'agenda' => 'Planning atelier', 'utilisateurs' => 'Utilisateurs'];
   $page = (string) ($_GET['p'] ?? '');
   if (!isset($pages[$page]) || !can_page($me, $page)) { $page = can_page($me, 'tableau') ? 'tableau' : 'agenda'; }
 ?>
@@ -271,6 +271,11 @@ function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme'
 <?php
   $board = DATA_DIR . '/dashboard.html';
   if (is_readable($board)) { readfile($board); }
+  else { echo '<p class="empty">Aucune donnée pour le moment.</p>'; }
+?>
+<?php elseif ($page === 'seo'):
+  $seo = DATA_DIR . '/seo.html';                 // régénéré chaque matin par la tâche neo-seo-quotidien
+  if (is_readable($seo)) { readfile($seo); }
   else { echo '<p class="empty">Aucune donnée pour le moment.</p>'; }
 ?>
 <?php elseif ($page === 'agenda'): agenda_page($me); ?>

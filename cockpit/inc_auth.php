@@ -13,7 +13,7 @@ const PW_MIN      = 10;
 
 /** Groupes et pages autorisées. */
 const GROUPS = [
-    'admin'      => ['label' => 'Admin',      'pages' => ['tableau', 'reseaux', 'agenda', 'utilisateurs'], 'agenda_edit' => true],
+    'admin'      => ['label' => 'Admin',      'pages' => ['tableau', 'reseaux', 'seo', 'agenda', 'utilisateurs'], 'agenda_edit' => true],
     'carrossier' => ['label' => 'Carrossier', 'pages' => ['agenda'], 'agenda_edit' => false],
     'mecanicien' => ['label' => 'Mécanicien', 'pages' => ['agenda'], 'agenda_edit' => false],
 ];
