@@ -113,6 +113,7 @@
           <div style="width:40px;height:4px;border-radius:2px;background:linear-gradient(90deg,#FBB615,#E5390B);margin-bottom:18px"></div>
           <h3 style="font:800 23px/1.15 Archivo;margin:0 0 9px" data-i18n="serv.1t">Carrosserie & débosselage</h3>
           <p style="font:400 16px/1.6 Manrope;color:#5E5C57;margin:0" data-i18n="serv.1d">Réparation des chocs, bosses et déformations, dans les règles de l'art.</p>
+          <a href="/reparation-carrosserie-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Réparation de carrosserie après accident →</a>
         </div>
       </div>
       <div style="position:relative;overflow:hidden;background:#fff;border:1px solid #e7e3db;border-radius:18px;padding:34px 30px;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 20px 44px rgba(21,20,15,.1)">
@@ -121,6 +122,7 @@
           <div style="width:40px;height:4px;border-radius:2px;background:linear-gradient(90deg,#FBB615,#E5390B);margin-bottom:18px"></div>
           <h3 style="font:800 23px/1.15 Archivo;margin:0 0 9px" data-i18n="serv.2t">Peinture automobile</h3>
           <p style="font:400 16px/1.6 Manrope;color:#5E5C57;margin:0" data-i18n="serv.2d">Mise en peinture et retouches avec une teinte parfaitement raccord.</p>
+          <a href="/peinture-automobile-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Peinture automobile en cabine →</a>
         </div>
       </div>
       <div style="position:relative;overflow:hidden;background:#fff;border:1px solid #e7e3db;border-radius:18px;padding:34px 30px;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 20px 44px rgba(21,20,15,.1)">
@@ -137,6 +139,7 @@
           <div style="width:40px;height:4px;border-radius:2px;background:linear-gradient(90deg,#FBB615,#E5390B);margin-bottom:18px"></div>
           <h3 style="font:800 23px/1.15 Archivo;margin:0 0 9px" data-i18n="serv.4t">Réparation après grêle</h3>
           <p style="font:400 16px/1.6 Manrope;color:#5E5C57;margin:0" data-i18n="serv.4d">Suppression des impacts de grêle sans repeindre, en préservant la carrosserie.</p>
+          <a href="/reparation-grele-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Réparation de grêle à Aigle →</a>
         </div>
       </div>
       <div style="position:relative;overflow:hidden;background:#fff;border:1px solid #e7e3db;border-radius:18px;padding:34px 30px;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 20px 44px rgba(21,20,15,.1)">
@@ -145,6 +148,7 @@
           <div style="width:40px;height:4px;border-radius:2px;background:linear-gradient(90deg,#FBB615,#E5390B);margin-bottom:18px"></div>
           <h3 style="font:800 23px/1.15 Archivo;margin:0 0 9px" data-i18n="serv.5t">Remplacement de pare-brise</h3>
           <p style="font:400 16px/1.6 Manrope;color:#5E5C57;margin:0" data-i18n="serv.5d">Remplacement et réparation de vitrage, avec prise en charge du dossier d'assurance.</p>
+          <a href="/pare-brise/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Réparation et remplacement de pare-brise →</a>
         </div>
       </div>
       <div style="position:relative;overflow:hidden;background:#fff;border:1px solid #e7e3db;border-radius:18px;padding:34px 30px;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 20px 44px rgba(21,20,15,.1)">

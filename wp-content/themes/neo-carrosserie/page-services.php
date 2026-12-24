@@ -36,7 +36,9 @@
           <li style="display:flex;align-items:flex-start;gap:11px;font:500 16px Manrope;color:#2d2b26"><span style="color:#F26A12;flex:none;margin-top:2px">✓</span><span data-i18n="s1.li3">Remplacement d'éléments de carrosserie</span></li>
           <li style="display:flex;align-items:flex-start;gap:11px;font:500 16px Manrope;color:#2d2b26"><span style="color:#F26A12;flex:none;margin-top:2px">✓</span><span data-i18n="s1.li4">Redressage et contrôle de châssis</span></li>
         </ul>
-        <a href="/debosselage/" style="display:inline-block;margin-top:16px;font:700 14px Manrope;color:#F26A12;text-decoration:none">En savoir plus sur le débosselage →</a>
+        <a href="/debosselage/" style="display:inline-block;margin-top:16px;font:700 14px Manrope;color:#F26A12;text-decoration:none">En savoir plus sur le débosselage →</a><br>
+        <a href="/reparation-carrosserie-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Carrosserie après un accident →</a><br>
+        <a href="/reparation-grele-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">Voiture grêlée : la réparation →</a>
       </div>
     </div>
   </section>
@@ -57,6 +59,7 @@
           <li style="display:flex;align-items:flex-start;gap:11px;font:500 16px Manrope;color:#2d2b26"><span style="color:#F26A12;flex:none;margin-top:2px">✓</span><span data-i18n="s2.li3">Retouches et raccords localisés</span></li>
           <li style="display:flex;align-items:flex-start;gap:11px;font:500 16px Manrope;color:#2d2b26"><span style="color:#F26A12;flex:none;margin-top:2px">✓</span><span data-i18n="s2.li4">Vernis et finitions protectrices</span></li>
         </ul>
+        <a href="/peinture-automobile-aigle/" style="display:inline-block;margin-top:14px;font:700 14px Manrope;color:#F26A12;text-decoration:none">En savoir plus sur la peinture automobile →</a>
       </div>
     </div>
   </section>
