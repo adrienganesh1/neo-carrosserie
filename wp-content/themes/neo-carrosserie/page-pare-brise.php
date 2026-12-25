@@ -39,6 +39,34 @@
     </div>
   </section>
 
+<?php
+$neo_pb_faq = array(
+  array("Un impact peut-il être réparé sans changer le pare-brise ?", "Souvent, oui, si l'impact est petit et traité à temps. Montrez-le-nous à l'atelier : nous vous dirons si la réparation est possible ou s'il faut remplacer le pare-brise."),
+  array("Travaillez-vous avec mon assurance ?", "Oui, nous gérons les démarches avec votre assureur. La prise en charge dépend de votre contrat."),
+  array("Les caméras d'aide à la conduite sont-elles recalibrées ?", "Oui, nous recalibrons les caméras et les capteurs après le remplacement du pare-brise."),
+  array("Remplacez-vous aussi les vitres latérales et la lunette arrière ?", "Oui, sur toutes les marques."),
+  array("Puis-je avoir un véhicule de courtoisie ?", "Oui, sur demande et selon disponibilité."),
+  array("Comment prendre rendez-vous ?", "Appelez le 021 533 56 56 ou écrivez sur WhatsApp au +41 78 954 50 03, du lundi au vendredi de 8h à 17h30."),
+);
+?>
+  <!-- FAQ -->
+  <section style="max-width:900px;margin:40px auto 0;padding:0 44px">
+    <h2 style="font:800 30px/1.1 Archivo;letter-spacing:-.02em;margin:0 0 20px">Pare-brise à Aigle : questions fréquentes</h2>
+<?php foreach ($neo_pb_faq as $qa): ?>
+    <div style="border:1px solid #e7e3db;background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:12px">
+      <h3 style="font:800 17px/1.3 Archivo;color:#15140F;margin:0 0 7px"><?php echo esc_html($qa[0]); ?></h3>
+      <div style="font:400 16px/1.7 Manrope;color:#3d3b36"><?php echo esc_html($qa[1]); ?></div>
+    </div>
+<?php endforeach; ?>
+  </section>
+<?php
+$neo_pb_entities = array();
+foreach ($neo_pb_faq as $qa) {
+  $neo_pb_entities[] = array('@type'=>'Question','name'=>$qa[0],'acceptedAnswer'=>array('@type'=>'Answer','text'=>$qa[1]));
+}
+echo "\n<script type=\"application/ld+json\">".wp_json_encode(array('@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>$neo_pb_entities), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)."</script>\n";
+?>
+
   <!-- CTA -->
   <section style="max-width:1280px;margin:30px auto 60px;padding:0 44px">
     <div class="neo-band-dark" style="background:linear-gradient(115deg,#05192b,#0a3050 55%,#114061);color:#fff;border-radius:24px;padding:50px;display:flex;flex-wrap:wrap;align-items:center;gap:28px;justify-content:space-between">

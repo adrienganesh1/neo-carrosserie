@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T10:26:26+00:00\n"
-"Project-Id-Version: Limit Login Attempts Reloaded 3.4.13\n"
+"POT-Creation-Date: 2026-12-22T12:36:40+00:00\n"
+"Project-Id-Version: Limit Login Attempts Reloaded 3.4.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/limit-login-attempts-reloaded\n"
 "X-Domain: limit-login-attempts-reloaded\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -975,15 +975,19 @@ msgstr ""
 msgid "WC Error"
 msgstr ""
 
-#: core/mfa-flow/MfaFlowLoginHandler.php:106
+#: core/mfa-flow/MfaFlowLoginHandler.php:131
+msgid "Two-factor verification is required. Redirecting…"
+msgstr ""
+
+#: core/mfa-flow/MfaFlowLoginHandler.php:161
 msgid "<strong>ERROR</strong>: Two-factor verification is required for this account and could not be completed. Please try again."
 msgstr ""
 
-#: core/mfa-flow/MfaFlowLoginHandler.php:221
+#: core/mfa-flow/MfaFlowLoginHandler.php:276
 msgid "<strong>ERROR</strong>: Two-factor verification is required for this account and cannot be completed over XML-RPC."
 msgstr ""
 
-#: core/mfa-flow/MfaFlowSendCode.php:83
+#: core/mfa-flow/MfaFlowSendCode.php:102
 msgid "[TEST] Verify your login"
 msgstr ""
 
@@ -998,7 +1002,7 @@ msgid "Verify your login"
 msgstr ""
 
 #: core/mfa/MfaBackupCodes.php:249
-#: core/mfa/MfaManager.php:445
+#: core/mfa/MfaManager.php:446
 msgid "Encryption unavailable. OpenSSL is required for rescue links."
 msgstr ""
 
@@ -1014,57 +1018,57 @@ msgstr ""
 msgid "Click to continue"
 msgstr ""
 
-#: core/mfa/MfaManager.php:328
+#: core/mfa/MfaManager.php:329
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: core/mfa/MfaManager.php:334
+#: core/mfa/MfaManager.php:335
 msgid "2FA Unavailable"
 msgstr ""
 
-#: core/mfa/MfaManager.php:414
+#: core/mfa/MfaManager.php:415
 msgid "Too many generations. Please try again in a minute."
 msgstr ""
 
-#: core/mfa/MfaManager.php:420
+#: core/mfa/MfaManager.php:421
 msgid "Failed to generate codes: "
 msgstr ""
 
-#: core/mfa/MfaManager.php:424
+#: core/mfa/MfaManager.php:425
 #: views/tab-mfa.php:344
 msgid "Failed to generate rescue codes. Please try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:431
+#: core/mfa/MfaManager.php:432
 msgid "Failed to hash rescue codes. Please try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:473
+#: core/mfa/MfaManager.php:474
 msgid "Failed to generate PDF content: "
 msgstr ""
 
-#: core/mfa/MfaManager.php:499
+#: core/mfa/MfaManager.php:500
 #: core/mfa/MfaRescuePopupPresenter.php:59
 msgid "Your account has no email address. Please set an email in your profile; 2FA requires it to send codes."
 msgstr ""
 
-#: core/mfa/MfaManager.php:507
+#: core/mfa/MfaManager.php:508
 msgid "Too many attempts. Please try again in a minute."
 msgstr ""
 
-#: core/mfa/MfaManager.php:539
+#: core/mfa/MfaManager.php:540
 msgid "Failed to prepare test email session. Please try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:598
+#: core/mfa/MfaManager.php:599
 msgid "Insufficient permissions"
 msgstr ""
 
-#: core/mfa/MfaManager.php:601
+#: core/mfa/MfaManager.php:602
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: core/mfa/MfaManager.php:660
+#: core/mfa/MfaManager.php:691
 msgid "Multi-factor authentication has been temporarily disabled."
 msgstr ""
 
@@ -1271,7 +1275,7 @@ msgstr ""
 msgid "Block whole countries and 500,000 known attackers automatically."
 msgstr ""
 
-#: core/TrialLanding.php:293
+#: core/TrialLanding.php:362
 msgid "The link you're using to activate your trial period is invalid or has expired. You can still start the trial manually: copy the setup code from the email and enter it in Settings → App → Setup Code."
 msgstr ""
 

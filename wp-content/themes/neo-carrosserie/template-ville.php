@@ -88,6 +88,16 @@ $services_liens = array(
   'Conciergerie automobile'   => '/conciergerie-automobile/',
 );
 
+// Communes qui ont leur propre page prestation : lien direct vers cette page (24/12/2026)
+$liens_locaux = array(
+  'Monthey'    => array('Pare-brise à Monthey' => '/pare-brise-monthey/', 'Débosselage à Monthey' => '/debosselage-monthey/'),
+  'Bex'        => array('Pare-brise à Bex' => '/pare-brise-bex/'),
+  'Villeneuve' => array('Pare-brise à Villeneuve' => '/pare-brise-villeneuve/'),
+  'Montreux'   => array('Pare-brise à Montreux' => '/pare-brise-montreux/'),
+  'Vevey'      => array('Pare-brise à Vevey' => '/pare-brise-vevey/'),
+);
+if ( isset($liens_locaux[$ville]) ) { $services_liens = $liens_locaux[$ville] + $services_liens; }
+
 // 2e paragraphe : 3 variantes tournantes (évite la duplication 100 % entre pages)
 $intro2 = array(
   "Carrosserie et débosselage, peinture automobile, remplacement de pare-brise, réparation après grêle, entretien et mécanique : nous prenons en charge votre véhicule de A à Z, avec un devis gratuit et sans engagement.",
