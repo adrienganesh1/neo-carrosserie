@@ -20,6 +20,13 @@ $D = array(
     'local'   => "Une jante abîmée ne se remplace pas forcément : dans bien des cas, la réparation coûte moins cher et rend un résultat impeccable. Apportez vos roues à notre atelier du Chem. de St-Triphon 22 à Aigle, ou envoyez-nous une photo pour une première estimation. Devis gratuit et sans engagement.",
     'cta'     => 'Jante abîmée ? Devis gratuit et sans engagement.',
     'offer'   => 'Réparation et peinture de jantes',
+    'faq'     => array(
+      array("Une jante rayée par un trottoir peut-elle être réparée ?", "Dans bien des cas, oui : la surface est poncée, mastiquée et repeinte. Montrez-nous la jante à l'atelier pour savoir si la réparation est possible."),
+      array("Peut-on redresser une jante voilée ?", "Dans bien des cas, oui, selon l'état de la jante. Nous vous disons ce qui est possible après l'avoir vue à l'atelier."),
+      array("Que faire si la peinture s'écaille ou si la jante est corrodée ?", "Nous traitons la corrosion, puis nous repeignons la jante, selon son état."),
+      array("Quelle teinte et quelle finition choisir ?", "Vous pouvez garder la teinte et la finition d'origine, ou choisir une autre couleur, avec un vernis brillant, satiné ou mat."),
+      array("Puis-je avoir une estimation sur photo ?", "Oui, envoyez-nous une photo pour une première estimation, ou apportez vos roues à l'atelier du Chem. de St-Triphon 22 à Aigle. Le devis est gratuit et sans engagement."),
+    ),
   ),
   'vitres-teintees' => array(
     'eyebrow' => 'Prestation',
@@ -247,6 +254,17 @@ global $TRP_LANGUAGE;
 $neo_lc = isset($TRP_LANGUAGE) ? substr($TRP_LANGUAGE, 0, 2) : "fr";
 if ($neo_lc !== "fr") { $neo_tr = @include get_template_directory() . "/svc-i18n-new.php"; if (is_array($neo_tr) && isset($neo_tr[$neo_lc][$slug]) && isset($D[$slug])) { $D[$slug] = array_merge($D[$slug], $neo_tr[$neo_lc][$slug]); } }
 
+// Liens vers les services proches (pages en francais seulement)
+$neo_liens = array(
+  'reparation-jantes'         => array('Pose de pneus' => '/pose-pneus/', 'Peinture automobile' => '/peinture-automobile-aigle/'),
+  'peinture-automobile-aigle' => array('Réparation après accident' => '/reparation-carrosserie-aigle/', 'Réparation de jantes' => '/reparation-jantes/'),
+  'garage-mecanique-aigle'    => array('Pose de pneus' => '/pose-pneus/', 'Réparation de jantes' => '/reparation-jantes/'),
+  'reparation-grele-aigle'    => array('Débosselage sans peinture' => '/debosselage/', 'Peinture automobile' => '/peinture-automobile-aigle/'),
+  'usure-pneus'               => array('Pose de pneus' => '/pose-pneus/', 'Entretien et mécanique' => '/garage-mecanique-aigle/'),
+);
+$neo_liens = ( $neo_lc === 'fr' && isset($neo_liens[$slug]) ) ? $neo_liens[$slug] : array();
+if ( $neo_lc !== 'fr' && $slug === 'reparation-jantes' ) { unset($D[$slug]['faq']); }
+
 $d = isset($D[$slug]) ? $D[$slug] : null;
 if ( ! $d ) { echo '<section style="max-width:900px;margin:60px auto;padding:0 44px"><p>Page en préparation.</p></section>'; get_footer(); return; }
 $imgbase = get_template_directory_uri() . '/assets/';
@@ -296,6 +314,9 @@ $imgbase = get_template_directory_uri() . '/assets/';
     <p style="font:400 16px/1.7 Manrope;color:#5E5C57;margin:26px 0 0;max-width:820px"><?php echo esc_html($d['local']); ?></p>
     <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:22px">
       <a href="/services/" style="font:700 13px Manrope;background:#15140F;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none">Tous nos services</a>
+<?php foreach ( $neo_liens as $neo_lbl => $neo_url ): ?>
+      <a href="<?php echo esc_url($neo_url); ?>" style="font:700 13px Manrope;background:#fff;border:1px solid #e0dbd2;color:#3d3b36;padding:9px 16px;border-radius:999px;text-decoration:none"><?php echo esc_html($neo_lbl); ?></a>
+<?php endforeach; ?>
       <a href="/contact/" style="font:700 13px Manrope;background:#fff;border:1px solid #e0dbd2;color:#3d3b36;padding:9px 16px;border-radius:999px;text-decoration:none">Nous contacter</a>
     </div>
   </section>
