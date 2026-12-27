@@ -52,6 +52,9 @@
           <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#F26A12;flex:none;margin-top:2px">✔</span><div style="font:400 16px/1.55 Manrope;color:#3d3b36"><b>Suivi transparent</b> : vous êtes informé à chaque étape.</div></div>
         </div>
         <p style="font:400 16px/1.7 Manrope;color:#5E5C57;margin:20px 0 0">Disponible sur toute notre <a href="/zone-intervention/" style="color:#F26A12;font-weight:700;text-decoration:none">zone d'intervention</a> autour d'Aigle et du Chablais.</p>
+<?php global $TRP_LANGUAGE; if ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' ): ?>
+        <p style="font:400 16px/1.7 Manrope;color:#5E5C57;margin:12px 0 0">Travaux possibles pendant la prise en charge : <a href="/reparation-carrosserie-aigle/" style="color:#F26A12;font-weight:700;text-decoration:none">réparation de carrosserie</a>, <a href="/garage-mecanique-aigle/" style="color:#F26A12;font-weight:700;text-decoration:none">entretien et mécanique</a>, <a href="/nettoyage/" style="color:#F26A12;font-weight:700;text-decoration:none">nettoyage et detailing</a>.</p>
+<?php endif; ?>
       </div>
       <div style="flex:1 1 320px;min-width:300px;background:linear-gradient(150deg,#faf8f4,#f3efe7);border:1px solid #ece7de;border-radius:20px;padding:30px">
         <div style="font:700 13px Manrope;letter-spacing:.14em;text-transform:uppercase;color:#8a857c;margin-bottom:12px">Bon à savoir</div>

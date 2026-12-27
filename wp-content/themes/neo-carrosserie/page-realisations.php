@@ -68,6 +68,13 @@ $captions = array(
     </div>
   </section>
 
+  <!-- LIENS SERVICES -->
+<?php global $TRP_LANGUAGE; if ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' ): ?>
+  <section style="max-width:1280px;margin:0 auto;padding:14px 44px 0">
+    <p style="font:400 16px/1.7 Manrope;color:#5E5C57;margin:0">Votre véhicule a besoin de travaux similaires ? Voyez notre <a href="/reparation-carrosserie-aigle/" style="color:#F26A12;font-weight:700;text-decoration:none">réparation de carrosserie après accident</a> et notre <a href="/peinture-automobile-aigle/" style="color:#F26A12;font-weight:700;text-decoration:none">peinture automobile en cabine</a>, réalisées dans notre atelier à Aigle.</p>
+  </section>
+<?php endif; ?>
+
   <!-- VIDÉOS -->
 <?php if ($videos): ?>
   <section style="max-width:1280px;margin:0 auto;padding:34px 44px 10px">

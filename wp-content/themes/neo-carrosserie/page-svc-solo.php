@@ -261,9 +261,16 @@ $neo_liens = array(
   'garage-mecanique-aigle'    => array('Pose de pneus' => '/pose-pneus/', 'Réparation de jantes' => '/reparation-jantes/'),
   'reparation-grele-aigle'    => array('Débosselage sans peinture' => '/debosselage/', 'Peinture automobile' => '/peinture-automobile-aigle/'),
   'usure-pneus'               => array('Pose de pneus' => '/pose-pneus/', 'Entretien et mécanique' => '/garage-mecanique-aigle/'),
+  'pose-pneus'                => array('Entretien et mécanique' => '/garage-mecanique-aigle/', 'Réparation de jantes' => '/reparation-jantes/'),
 );
 $neo_liens = ( $neo_lc === 'fr' && isset($neo_liens[$slug]) ) ? $neo_liens[$slug] : array();
 if ( $neo_lc !== 'fr' && $slug === 'reparation-jantes' ) { unset($D[$slug]['faq']); }
+// Questions ajoutees le 26.12.2026 (francais seulement), faits deja publies sur la page
+if ( $neo_lc === 'fr' && $slug === 'pose-pneus' ) {
+  $D[$slug]['faq'][] = array("Combien coûte la pose d'un pneu à Aigle ?", "De CHF 80.– à CHF 120.– par roue selon le diamètre de la jante, montage et équilibrage inclus. Une valve neuve est proposée en option à CHF 5.– par pneu.");
+  $D[$slug]['faq'][] = array("Proposez-vous le gardiennage des pneus ?", "Oui. Vos roues été ou hiver restent à l'atelier jusqu'au prochain changement, étiquetées à votre nom, dans un local sec et à l'abri de la lumière. La pression et l'usure sont vérifiées avant le remontage.");
+  $D[$slug]['faq'][] = array("Montez-vous des pneus achetés ailleurs ?", "Oui. Que vos pneus viennent de chez nous ou d'ailleurs, nous les montons et les équilibrons à l'atelier du Chem. de St-Triphon 22 à Aigle.");
+}
 
 $d = isset($D[$slug]) ? $D[$slug] : null;
 if ( ! $d ) { echo '<section style="max-width:900px;margin:60px auto;padding:0 44px"><p>Page en préparation.</p></section>'; get_footer(); return; }
