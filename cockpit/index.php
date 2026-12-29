@@ -56,6 +56,13 @@ $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|neo-cockpit');
 require __DIR__ . '/inc_auth.php';
 require __DIR__ . '/inc_agenda.php';
 require __DIR__ . '/inc_users.php';
+try { require __DIR__ . '/inc_locations.php'; }          // une erreur dans ce module ne doit pas bloquer le reste du cockpit
+catch (Throwable $e) {
+    error_log('cockpit locations : ' . $e->getMessage());
+    function loc_json(array $d, int $c = 200): void { http_response_code($c); header('Content-Type: application/json'); echo json_encode($d); exit; }
+    function loc_api(array $me): void { loc_json(['error' => 'Module Locations indisponible.'], 500); }
+    function locations_page(array $me): void { echo '<p class="empty">Module Locations indisponible.</p>'; }
+}
 users_migrate();
 
 // Déconnexion
@@ -135,6 +142,7 @@ $me = current_user();
 if (!$me && !empty($_SESSION['user'])) { $_SESSION = ['csrf' => bin2hex(random_bytes(16))]; }   // compte désactivé ou supprimé
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $act = (string) ($_POST['action'] ?? '');
+if (isset($_GET['api']) && !$me) { loc_json(['error' => 'Session terminée : rechargez la page et reconnectez-vous.'], 401); }
 
 function locked_ip(string $ipKey): bool {
     return with_attempts(function (array $d) use ($ipKey) { $e = $d[$ipKey] ?? ['n' => 0, 't' => 0]; return [$e['n'] >= MAX_FAILS, $d]; });
@@ -146,6 +154,7 @@ function count_fail(string $ipKey): void {
 
 if ($me) {
     $_SESSION['t'] = time();
+    if (isset($_GET['api'])) { loc_api($me); }
     if (isset($_GET['media'])) {
         if (!can_page($me, 'reseaux')) { http_response_code(404); exit; }
         session_write_close();                 // ne bloque pas les autres pages pendant la lecture
@@ -251,7 +260,7 @@ function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme'
   </form>
 </main>
 <?php else:
-  $pages = ['tableau' => 'Tableau de bord', 'reseaux' => 'Réseaux sociaux', 'seo' => 'SEO', 'agenda' => 'Planning atelier', 'utilisateurs' => 'Utilisateurs'];
+  $pages = ['tableau' => 'Tableau de bord', 'reseaux' => 'Réseaux sociaux', 'seo' => 'SEO', 'agenda' => 'Planning atelier', 'locations' => 'Locations', 'utilisateurs' => 'Utilisateurs'];
   $page = (string) ($_GET['p'] ?? '');
   if (!isset($pages[$page]) || !can_page($me, $page)) { $page = can_page($me, 'tableau') ? 'tableau' : 'agenda'; }
 ?>
@@ -279,6 +288,7 @@ function neoTheme(){var r=document.documentElement,t=r.getAttribute('data-theme'
   else { echo '<p class="empty">Aucune donnée pour le moment.</p>'; }
 ?>
 <?php elseif ($page === 'agenda'): agenda_page($me); ?>
+<?php elseif ($page === 'locations'): locations_page($me); ?>
 <?php elseif ($page === 'utilisateurs'): users_page($me); ?>
 <?php elseif ($page === 'reseaux'):
   $sd = social_data();

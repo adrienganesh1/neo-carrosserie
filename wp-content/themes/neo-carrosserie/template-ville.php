@@ -108,6 +108,15 @@ if ( in_array($ville, array('Ollon', 'Yvorne', 'Saint-Maurice', 'Collombey-Muraz
   ) + $services_liens;
 }
 
+// Communes de montagne : liens vers accident et pneus, en français seulement (28/12/2026)
+if ( in_array($ville, array('Villars-sur-Ollon', 'Leysin', 'Les Diablerets', 'Gryon', 'Le Sépey'), true)
+  && ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' ) ) {
+  $services_liens = array(
+    'Réparation après accident'    => '/reparation-carrosserie-aigle/',
+    'Pose et gardiennage de pneus' => '/pose-pneus/',
+  ) + $services_liens;
+}
+
 // 2e paragraphe : 3 variantes tournantes (évite la duplication 100 % entre pages)
 $intro2 = array(
   "Carrosserie et débosselage, peinture automobile, remplacement de pare-brise, réparation après grêle, entretien et mécanique : nous prenons en charge votre véhicule de A à Z, avec un devis gratuit et sans engagement.",
