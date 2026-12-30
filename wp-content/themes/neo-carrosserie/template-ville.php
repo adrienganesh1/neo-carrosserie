@@ -117,6 +117,22 @@ if ( in_array($ville, array('Villars-sur-Ollon', 'Leysin', 'Les Diablerets', 'Gr
   ) + $services_liens;
 }
 
+// Petites communes : lien vers la page pare-brise de la ville voisine, en français seulement (29/12/2026)
+$pare_brise_voisin = array(
+  'Roche'             => array('Pare-brise à Villeneuve' => '/pare-brise-villeneuve/'),
+  'Rennaz'            => array('Pare-brise à Villeneuve' => '/pare-brise-villeneuve/'),
+  'Noville'           => array('Pare-brise à Villeneuve' => '/pare-brise-villeneuve/'),
+  'Massongex'         => array('Pare-brise à Monthey' => '/pare-brise-monthey/'),
+  'Vionnaz'           => array('Pare-brise à Monthey' => '/pare-brise-monthey/'),
+  'Vouvry'            => array('Pare-brise à Monthey' => '/pare-brise-monthey/'),
+  'Blonay'            => array('Pare-brise à Vevey' => '/pare-brise-vevey/'),
+  'Corsier-sur-Vevey' => array('Pare-brise à Vevey' => '/pare-brise-vevey/'),
+  'La Tour-de-Peilz'  => array('Pare-brise à Vevey' => '/pare-brise-vevey/', 'Pare-brise à Montreux' => '/pare-brise-montreux/'),
+);
+if ( isset($pare_brise_voisin[$ville]) && ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' ) ) {
+  $services_liens = $pare_brise_voisin[$ville] + $services_liens;
+}
+
 // 2e paragraphe : 3 variantes tournantes (évite la duplication 100 % entre pages)
 $intro2 = array(
   "Carrosserie et débosselage, peinture automobile, remplacement de pare-brise, réparation après grêle, entretien et mécanique : nous prenons en charge votre véhicule de A à Z, avec un devis gratuit et sans engagement.",
