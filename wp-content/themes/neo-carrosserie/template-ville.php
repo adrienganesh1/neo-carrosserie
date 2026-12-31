@@ -98,9 +98,9 @@ $liens_locaux = array(
 );
 if ( isset($liens_locaux[$ville]) ) { $services_liens = $liens_locaux[$ville] + $services_liens; }
 
-// Communes proches : liens vers accident et peinture, en français seulement (27/12/2026)
+// Communes proches : liens vers accident et peinture, en français seulement (27/12/2026, complété le 30/12/2026)
 global $TRP_LANGUAGE;
-if ( in_array($ville, array('Ollon', 'Yvorne', 'Saint-Maurice', 'Collombey-Muraz', 'Martigny'), true)
+if ( in_array($ville, array('Ollon', 'Yvorne', 'Saint-Maurice', 'Collombey-Muraz', 'Martigny', 'Lausanne', 'Sion', 'Corbeyrier', 'Vérossaz', 'Le Bouveret'), true)
   && ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' ) ) {
   $services_liens = array(
     'Réparation après accident' => '/reparation-carrosserie-aigle/',

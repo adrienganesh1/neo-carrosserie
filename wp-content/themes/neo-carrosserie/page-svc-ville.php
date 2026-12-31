@@ -122,6 +122,31 @@ $D = array(
 );
 
 $d = isset($D[$slug]) ? $D[$slug] : null;
+// Liens et questions propres à la ville, en français seulement (30/12/2026)
+global $TRP_LANGUAGE;
+$neo_fr = ( ! isset($TRP_LANGUAGE) || substr($TRP_LANGUAGE, 0, 2) === 'fr' );
+$neo_ville_liens = array(
+  'pare-brise-villeneuve' => array(
+    'Carrosserie à Roche'  => '/zone-intervention/roche/',
+    'Carrosserie à Rennaz' => '/zone-intervention/rennaz/',
+    'Carrosserie à Noville' => '/zone-intervention/noville/',
+  ),
+  'debosselage-monthey' => array(
+    'Réparation après grêle' => '/reparation-grele-aigle/',
+  ),
+);
+$neo_ville_faq = array(
+  'pare-brise-villeneuve' => array(
+    'titre' => 'Pare-brise à Villeneuve : en pratique',
+    'items' => array(
+      array("Où se fait la réparation ou le remplacement ?", "Dans notre atelier, Chem. de St-Triphon 22 à Aigle, à une dizaine de minutes de Villeneuve par l'A9. Nous sommes ouverts du lundi au vendredi, de 8h à 17h30."),
+      array("Pouvez-vous venir chercher ma voiture à Villeneuve ?", "Oui, c'est notre service de conciergerie : nous prenons votre véhicule à votre domicile ou sur votre lieu de travail et nous vous le ramenons une fois le travail terminé. Demandez-nous les conditions au 021 533 56 56.", '/conciergerie-automobile/', 'Conciergerie automobile'),
+      array("Que préparer pour demander un devis ?", "La marque et le modèle du véhicule, et une photo de l'impact ou de la fissure. Vous pouvez aussi joindre la carte grise au formulaire de contact. En cas de sinistre, ajoutez vos références d'assurance.", '/contact/', 'Demander un devis gratuit'),
+    ),
+  ),
+);
+$neo_ville_liens = ( $neo_fr && isset($neo_ville_liens[$slug]) ) ? $neo_ville_liens[$slug] : array();
+$neo_ville_faq   = ( $neo_fr && isset($neo_ville_faq[$slug]) ) ? $neo_ville_faq[$slug] : null;
 if ( ! $d ) { echo '<section style="max-width:900px;margin:60px auto;padding:0 44px"><p>Page en préparation.</p></section>'; get_footer(); return; }
 $imgbase = get_template_directory_uri() . '/assets/';
 ?>
@@ -154,12 +179,30 @@ $imgbase = get_template_directory_uri() . '/assets/';
         <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:22px">
           <a href="<?php echo esc_url($d['parent'][0]); ?>" style="font:700 13px Manrope;background:#15140F;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none"><?php echo esc_html($d['parent'][1]); ?></a>
           <a href="<?php echo esc_url($d['commune'][0]); ?>" style="font:700 13px Manrope;background:#fff;border:1px solid #e0dbd2;color:#3d3b36;padding:9px 16px;border-radius:999px;text-decoration:none"><?php echo esc_html($d['commune'][1]); ?></a>
+<?php foreach ( $neo_ville_liens as $neo_lbl => $neo_url ): ?>
+          <a href="<?php echo esc_url($neo_url); ?>" style="font:700 13px Manrope;background:#fff;border:1px solid #e0dbd2;color:#3d3b36;padding:9px 16px;border-radius:999px;text-decoration:none"><?php echo esc_html($neo_lbl); ?></a>
+<?php endforeach; ?>
           <a href="/contact/" style="font:700 13px Manrope;background:#fff;border:1px solid #e0dbd2;color:#3d3b36;padding:9px 16px;border-radius:999px;text-decoration:none">Nous contacter</a>
         </div>
       </div>
     </div>
   </section>
 
+<?php if ( $neo_ville_faq ): ?>
+  <!-- QUESTIONS -->
+  <section style="max-width:900px;margin:40px auto 20px;padding:0 44px">
+    <h2 style="font:800 30px/1.1 Archivo;letter-spacing:-.02em;margin:0 0 20px"><?php echo esc_html($neo_ville_faq['titre']); ?></h2>
+<?php foreach ( $neo_ville_faq['items'] as $qa ): ?>
+    <div style="border:1px solid #e7e3db;background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:12px">
+      <h3 style="font:800 17px/1.3 Archivo;color:#15140F;margin:0 0 7px"><?php echo esc_html($qa[0]); ?></h3>
+      <div style="font:400 16px/1.7 Manrope;color:#3d3b36"><?php echo esc_html($qa[1]); ?></div>
+<?php if ( ! empty($qa[2]) ): ?>
+      <a href="<?php echo esc_url($qa[2]); ?>" style="display:inline-block;margin-top:8px;font:700 15px Manrope;color:#C2410C;text-decoration:underline"><?php echo esc_html($qa[3]); ?></a>
+<?php endif; ?>
+    </div>
+<?php endforeach; ?>
+  </section>
+<?php endif; ?>
 <?php echo neo_tarifs_band(); ?>
 
   <!-- CTA -->
