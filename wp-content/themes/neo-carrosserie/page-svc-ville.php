@@ -134,6 +134,15 @@ $neo_ville_liens = array(
   'debosselage-monthey' => array(
     'Réparation après grêle' => '/reparation-grele-aigle/',
   ),
+  // 31/12/2026
+  'pare-brise-bex' => array(
+    'Carrosserie à Ollon' => '/zone-intervention/ollon/',
+    'Carrosserie à Gryon' => '/zone-intervention/gryon/',
+  ),
+  'pare-brise-monthey' => array(
+    'Carrosserie à Collombey-Muraz' => '/zone-intervention/collombey-muraz/',
+    'Carrosserie à Massongex' => '/zone-intervention/massongex/',
+  ),
 );
 $neo_ville_faq = array(
   'pare-brise-villeneuve' => array(
@@ -142,6 +151,23 @@ $neo_ville_faq = array(
       array("Où se fait la réparation ou le remplacement ?", "Dans notre atelier, Chem. de St-Triphon 22 à Aigle, à une dizaine de minutes de Villeneuve par l'A9. Nous sommes ouverts du lundi au vendredi, de 8h à 17h30."),
       array("Pouvez-vous venir chercher ma voiture à Villeneuve ?", "Oui, c'est notre service de conciergerie : nous prenons votre véhicule à votre domicile ou sur votre lieu de travail et nous vous le ramenons une fois le travail terminé. Demandez-nous les conditions au 021 533 56 56.", '/conciergerie-automobile/', 'Conciergerie automobile'),
       array("Que préparer pour demander un devis ?", "La marque et le modèle du véhicule, et une photo de l'impact ou de la fissure. Vous pouvez aussi joindre la carte grise au formulaire de contact. En cas de sinistre, ajoutez vos références d'assurance.", '/contact/', 'Demander un devis gratuit'),
+    ),
+  ),
+  // 31/12/2026
+  'pare-brise-bex' => array(
+    'titre' => 'Pare-brise à Bex : en pratique',
+    'items' => array(
+      array("Où faire réparer un pare-brise quand on habite Bex ?", "Dans notre atelier d'Aigle, Chem. de St-Triphon 22, à une dizaine de minutes par l'A9 ou la route cantonale. Il est ouvert du lundi au vendredi, de 8h à 17h30."),
+      array("Je ne peux pas me déplacer : venez-vous chercher la voiture ?", "Oui, avec notre conciergerie : nous prenons votre véhicule à votre domicile ou sur votre lieu de travail, puis nous vous le ramenons une fois le travail terminé. Demandez-nous les conditions au 021 533 56 56.", '/conciergerie-automobile/', 'Conciergerie automobile'),
+      array("Aurai-je une voiture pendant les travaux ?", "Un véhicule de courtoisie est possible, sur demande et selon disponibilité. Précisez-le dès votre demande de devis.", '/contact/', 'Demander un devis gratuit'),
+    ),
+  ),
+  'pare-brise-monthey' => array(
+    'titre' => 'Pare-brise à Monthey : en pratique',
+    'items' => array(
+      array("Combien de temps faut-il pour venir de Monthey ?", "Environ un quart d'heure. L'atelier se trouve au Chem. de St-Triphon 22 à Aigle et vous accueille du lundi au vendredi, de 8h à 17h30."),
+      array("Pouvez-vous prendre ma voiture au travail et me la ramener ?", "Oui, c'est le principe de notre conciergerie : prise en charge à votre domicile ou sur votre lieu de travail, puis restitution une fois le travail terminé. Demandez-nous les conditions au 021 533 56 56.", '/conciergerie-automobile/', 'Conciergerie automobile'),
+      array("Que faut-il pour établir un devis ?", "La marque, le modèle et une photo de l'impact ou de la fissure. En cas de sinistre, ajoutez vos références d'assurance : nous gérons ensuite les démarches avec votre assureur.", '/contact/', 'Demander un devis gratuit'),
     ),
   ),
 );
